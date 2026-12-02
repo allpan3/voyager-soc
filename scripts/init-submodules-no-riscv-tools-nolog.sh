@@ -194,6 +194,7 @@ cd "$RDIR"
             generators/rocket-chip \
 	    generators/saturn \
             generators/tacit \
+            generators/voyager \
             sims/firesim \
             software/nvdla-workload \
             software/coremark \
@@ -294,6 +295,12 @@ cd "$RDIR"
         git submodule update --init generators/gemmini || exit 1
         git -C generators/gemmini/ submodule update --init --recursive software/gemmini-rocc-tests || exit 1
     fi
+
+    # Voyager also lists Stanford-internal submodules (physical-design,
+    # scripts/tech/internal-tech); initialize only the public ones it builds with
+    submodule_name="generators/voyager"
+    git submodule update --init generators/voyager || exit 1
+    git -C generators/voyager submodule update --init lib/xtensor lib/xtl lib/spdlog voyager-compiler || exit 1
 
     # Non-recursive clone
     submodule_name="generators/rocket-chip"
