@@ -38,6 +38,7 @@ VCS_CC_OPTS = \
 # VCS-generated C omits some internal prototypes. GCC 14+ diagnoses these as
 # errors; keep them as warnings in the code-generation compiler only.
 VCS_NONCC_OPTS = \
+	-j32 \
 	-notice \
 	-Xcflags=-Wno-error=implicit-function-declaration \
 	-line \
