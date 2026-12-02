@@ -37,6 +37,8 @@ class DigitalTop(implicit p: Parameters) extends ChipyardSystem
   with constellation.soc.CanHaveGlobalNoC // Support instantiating a global NoC interconnect
   with rerocc.CanHaveReRoCCTiles // Support tiles that instantiate rerocc-attached accelerators
   with testchipip.ctc.CanHavePeripheryCTC // Support optional CTC link
+  with voyager.CanHavePeripheryVoyager // Enables optionally adding the Voyager DNN accelerator
+  with voyager.CanHaveBankedScratchpad // Enables optionally adding Voyager's banked scratchpad
 {
   override lazy val module = new DigitalTopModule(this)
 }

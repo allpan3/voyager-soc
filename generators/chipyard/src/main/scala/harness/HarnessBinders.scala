@@ -26,6 +26,7 @@ import icenet.{NicLoopback, SimNetwork}
 import chipyard._
 import chipyard.clocking.{HasChipyardPRCI}
 import chipyard.iobinders._
+import voyager.{VoyagerVerification}
 
 case object HarnessBinders extends Field[HarnessBinderFunction]({case _ => })
 
@@ -382,5 +383,16 @@ class WithCTCLoopback extends HarnessBinder({
         io.manager_flit.in <> io.client_flit.out
       }
     }
+  }
+})
+
+// Add Voyager's simulation-only verification collateral (DPI gold model and
+// scratchpad backdoor) to the harness. It binds to the clock tap only because
+// every Voyager config has one; it uses no signal from the port.
+class WithVoyagerVerification extends HarnessBinder({
+  case (th: HasHarnessInstantiators, port: ClockTapPort, chipId: Int) => {
+    val verification = Module(new VoyagerVerification)
+    verification.io.clock := th.harnessBinderClock
+    verification.io.reset := th.harnessBinderReset
   }
 })
